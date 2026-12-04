@@ -37,6 +37,7 @@ static VkResult vka_fd_create(vka_fns *f, VkPhysicalDevice pd, VkDevice dev, con
         return VK_ERROR_FEATURE_NOT_PRESENT;
     VkExternalMemoryBufferCreateInfo ei = {VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_BUFFER_CREATE_INFO, .handleTypes = qi.handleType};
     VkBufferCreateInfo bi = {VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO, .pNext = &ei, .size = n, .usage = qi.usage, .sharingMode = VK_SHARING_MODE_EXCLUSIVE};
+    *phase = "buffer creation";
     VkResult r = f->vkCreateBuffer(dev, &bi, NULL, &out->buf); if (r) return r;
     *phase = "buffer requirements";
     VkMemoryRequirements mr; f->vkGetBufferMemoryRequirements(dev, out->buf, &mr);
